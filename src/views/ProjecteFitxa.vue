@@ -166,6 +166,7 @@
               </div>
               <div class="flex items-center gap-3 flex-shrink-0">
                 <span class="text-sm font-bold text-gray-900">{{ formatEuros(pm.cantidad * pm.precio_unitario_aplicado) }}</span>
+                <button @click="editMaterial(pm)" class="text-orange-600 text-xs font-semibold">Editar</button>
                 <button @click="deleteMaterial(pm.id)" class="text-red-600 text-xs font-semibold">Eliminar</button>
               </div>
             </div>
@@ -429,6 +430,66 @@
       </div>
     </Transition>
 
+    <!-- Modal editar material (bottom sheet) -->
+    <Transition name="sheet">
+      <div v-if="editingMaterial" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
+        <div class="absolute inset-0 bg-black bg-opacity-40" @click="editingMaterial = null"></div>
+        <div
+          class="relative bg-white rounded-t-2xl sm:rounded-2xl shadow-xl max-w-md w-full sm:mb-0"
+          :style="{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }"
+        >
+          <div class="flex justify-center pt-2 sm:hidden">
+            <div class="w-10 h-1 rounded-full bg-gray-300"></div>
+          </div>
+          <div class="px-6 pt-4">
+            <h3 class="text-lg font-bold text-gray-900">Editar material</h3>
+            <p v-if="!canEditCatalogo" class="text-sm text-gray-500 truncate">{{ nombreMaterial(editingMaterial.material_id) }}</p>
+          </div>
+
+          <form @submit.prevent="saveMaterial" class="p-6 space-y-3">
+            <template v-if="canEditCatalogo">
+              <div>
+                <label class="block text-xs font-medium text-gray-500 mb-1">Nom *</label>
+                <input v-model.trim="editMaterialForm.nombre" type="text" required class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-gray-500 mb-1">Categoria</label>
+                  <select v-model="editMaterialForm.categoria" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500">
+                    <option :value="null">-- Sense categoria --</option>
+                    <option v-for="c in categoriasDisponibles" :key="c" :value="c">{{ c }}</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-gray-500 mb-1">Unitat</label>
+                  <input v-model.trim="editMaterialForm.unidad" type="text" placeholder="ud" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
+                </div>
+              </div>
+            </template>
+            <div class="grid gap-3" :class="isSuperuser ? 'grid-cols-2' : 'grid-cols-1'">
+              <div>
+                <label class="block text-xs font-medium text-gray-500 mb-1">Quantitat *</label>
+                <input v-model="editMaterialForm.cantidad" type="number" min="0" step="0.01" required class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
+              </div>
+              <div v-if="isSuperuser">
+                <label class="block text-xs font-medium text-gray-500 mb-1">Preu (€) *</label>
+                <input v-model="editMaterialForm.precio" type="number" min="0" step="0.01" required class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
+              </div>
+            </div>
+            <p v-if="canEditCatalogo" class="text-xs text-gray-400">
+              La quantitat i el preu només canvien en aquest projecte. El nom, la categoria i la unitat canvien al catàleg i a tots els projectes que l'utilitzen.
+            </p>
+            <div class="flex gap-2 pt-2">
+              <button type="button" @click="editingMaterial = null" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-600 bg-gray-100 active:bg-gray-200">Cancel·lar</button>
+              <button type="submit" :disabled="savingMaterial" class="flex-1 py-2.5 bg-orange-600 text-white rounded-xl text-sm font-bold active:bg-orange-700 disabled:bg-gray-300">
+                {{ savingMaterial ? 'Guardant...' : 'Guardar' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </Transition>
+
     <!-- Modal eliminar projecte (bottom sheet) -->
     <Transition name="sheet">
       <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
@@ -670,6 +731,57 @@ export default {
       }
     };
 
+    const editingMaterial = ref(null);
+    const editMaterialForm = ref({ nombre: '', categoria: null, unidad: '', cantidad: '', precio: '' });
+    const materialDelCatalogo = (pm) => catalogo.value.find(m => m.id === pm?.material_id);
+    const canEditCatalogo = computed(() => isSuperuser.value && !!materialDelCatalogo(editingMaterial.value));
+
+    const editMaterial = (pm) => {
+      const material = materialDelCatalogo(pm);
+      editMaterialForm.value = {
+        nombre: material?.nombre || '',
+        categoria: material?.categoria || null,
+        unidad: material?.unidad || '',
+        cantidad: pm.cantidad,
+        precio: pm.precio_unitario_aplicado
+      };
+      editingMaterial.value = pm;
+    };
+
+    const saveMaterial = async () => {
+      savingMaterial.value = true;
+      const pm = editingMaterial.value;
+      const form = editMaterialForm.value;
+      try {
+        // Nom, categoria i unitat són del catàleg compartit: només s'envien si han canviat
+        const material = materialDelCatalogo(pm);
+        if (canEditCatalogo.value) {
+          const nous = { nombre: form.nombre, categoria: form.categoria, unidad: form.unidad || 'ud' };
+          const canvis = Object.fromEntries(
+            Object.entries(nous).filter(([camp, valor]) => valor !== (material[camp] ?? null))
+          );
+          if (Object.keys(canvis).length > 0) {
+            await api.patch(`/materiales/${material.id}`, canvis);
+            await loadCatalogo();
+          }
+        }
+
+        const payload = { cantidad: form.cantidad };
+        if (isSuperuser.value) payload.precio_unitario_aplicado = form.precio;
+        await api.patch(`/proyectos/${proyectoId}/materiales/${pm.id}`, payload);
+
+        showMessage('Material actualitzat', 'success');
+        editingMaterial.value = null;
+        await loadProyectoMateriales();
+        await loadCoste();
+      } catch (error) {
+        console.error('Error actualitzant material:', error);
+        showMessage('Error: ' + error.message, 'error');
+      } finally {
+        savingMaterial.value = false;
+      }
+    };
+
     const deleteMaterial = async (itemId) => {
       if (!confirm('Estàs segur que vols eliminar aquest material del projecte?')) return;
       try {
@@ -865,6 +977,7 @@ export default {
       materialMode, materialSearch, materialForm, newMaterialForm, categoriasDisponibles,
       filteredCatalogo, nombreMaterial, categoriaMaterial, openMaterialModal,
       addExistingMaterial, createAndAddMaterial, deleteMaterial,
+      editingMaterial, editMaterialForm, canEditCatalogo, editMaterial, saveMaterial,
       dissenys, dissenysLliures, loadingDissenys, vinculaDisseny,
       editingInfo, savingInfo, showDeleteModal, infoForm, carpetas, carpetaNombre,
       startEditInfo, saveInfo, confirmDelete, deleteProject,
