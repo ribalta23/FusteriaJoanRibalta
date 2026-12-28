@@ -10,6 +10,7 @@ import GeneracioInformes from '../views/GeneracioInformes.vue'
 import Calendari from '../views/Calendari.vue'
 import ProjectesDashboard from '../views/ProjectesDashboard.vue'
 import ProjecteFitxa from '../views/ProjecteFitxa.vue'
+import Dissenys from '../views/Dissenys.vue'
 import Login from '../views/Login.vue'
 import PrivacyPolicyView from '../views/PrivacyPolicyView.vue'
 import { isAuthenticated } from '@/api';
@@ -75,6 +76,17 @@ const router = createRouter({
     {
       path: '/projectes/:id',
       component: ProjecteFitxa,
+      meta: { requiereAuth: true }
+    },
+    {
+      path: '/dissenys',
+      component: Dissenys,
+      meta: { requiereAuth: true }
+    },
+    {
+      // id = 'nou' per crear-ne un; ?projecte=<id> el vincula i hi torna en sortir
+      path: '/dissenys/:id',
+      component: () => import('../views/EditorDisseny.vue'),
       meta: { requiereAuth: true }
     },
     {

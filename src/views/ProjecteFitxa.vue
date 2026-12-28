@@ -172,6 +172,43 @@
           </div>
         </div>
 
+        <!-- ===== DISSENYS ===== -->
+        <div v-if="activeTab === 'dissenys'">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <h2 class="text-base font-bold text-gray-900">Dissenys</h2>
+            <router-link
+              v-if="isSuperuser"
+              :to="`/dissenys/nou?projecte=${proyecto.id}`"
+              aria-label="Nou disseny"
+              class="w-8 h-8 flex items-center justify-center bg-orange-600 text-white rounded-full active:bg-orange-700 shadow-sm"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </router-link>
+          </div>
+
+          <div v-if="loadingDissenys" class="text-center py-6 text-gray-400 text-sm">Carregant dissenys...</div>
+          <div v-else-if="dissenys.length === 0" class="text-center py-8 text-gray-400 text-sm">Encara no hi ha dissenys vinculats.</div>
+          <div v-else class="bg-white rounded-2xl shadow-sm divide-y divide-gray-100 overflow-hidden">
+            <div v-for="d in dissenys" :key="d.id" class="px-4 py-3 flex items-center justify-between gap-2">
+              <router-link :to="`/dissenys/${d.id}?projecte=${proyecto.id}`" class="min-w-0 flex-1">
+                <div class="text-sm font-semibold text-gray-900 truncate">{{ d.nombre }}</div>
+                <div class="text-xs text-gray-400">Modificat el {{ formatDate(d.updated_at) }}</div>
+              </router-link>
+              <button v-if="isSuperuser" @click="vinculaDisseny(d.id, null)" class="text-gray-500 text-xs font-semibold flex-shrink-0">Desvincular</button>
+            </div>
+          </div>
+
+          <label v-if="isSuperuser && dissenysLliures.length" class="block mt-4 px-1">
+            <span class="block text-xs font-medium text-gray-500 mb-1">Vincular un disseny existent</span>
+            <select class="w-full px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm" @change="vinculaDisseny($event.target.value, proyecto.id); $event.target.value = ''">
+              <option value="">-- Selecciona --</option>
+              <option v-for="d in dissenysLliures" :key="d.id" :value="d.id">{{ d.nombre }}</option>
+            </select>
+          </label>
+        </div>
+
         <!-- ===== INFO ===== -->
         <div v-if="activeTab === 'info'">
           <template v-if="!editingInfo">
@@ -252,7 +289,7 @@
 
     <!-- Barra de pestanyes fixa inferior -->
     <div v-if="proyecto" class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200" :style="{ paddingBottom: 'env(safe-area-inset-bottom)' }">
-      <div class="max-w-lg mx-auto grid grid-cols-3">
+      <div class="max-w-lg mx-auto grid grid-cols-4">
         <button
           @click="activeTab = 'hores'"
           class="flex flex-col items-center justify-center gap-0.5 py-2.5 transition"
@@ -272,6 +309,16 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 7L12 3 4 7m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
           <span class="text-[11px] font-semibold">Materials</span>
+        </button>
+        <button
+          @click="activeTab = 'dissenys'"
+          class="flex flex-col items-center justify-center gap-0.5 py-2.5 transition"
+          :class="activeTab === 'dissenys' ? 'text-orange-600' : 'text-gray-400'"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" :stroke-width="activeTab === 'dissenys' ? 2.4 : 2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3h14v18H5zM12 3v18M9.5 11v2M14.5 11v2" />
+          </svg>
+          <span class="text-[11px] font-semibold">Dissenys</span>
         </button>
         <button
           @click="activeTab = 'info'"
@@ -428,7 +475,7 @@ export default {
     const message = ref('');
     const messageType = ref('success');
 
-    const activeTab = ref('hores');
+    const activeTab = ref(route.query.tab === 'dissenys' ? 'dissenys' : 'hores');
 
     // ---- Hores ----
     const horas = ref([]);
@@ -636,6 +683,36 @@ export default {
       }
     };
 
+    // ---- Dissenys ----
+    const totsDissenys = ref([]);
+    const loadingDissenys = ref(false);
+    const dissenys = computed(() => totsDissenys.value.filter((d) => d.proyecto_id === proyectoId));
+    const dissenysLliures = computed(() => totsDissenys.value.filter((d) => !d.proyecto_id));
+
+    const loadDissenys = async () => {
+      loadingDissenys.value = true;
+      try {
+        totsDissenys.value = await api.get('/disenos');
+      } catch (error) {
+        console.error('Error carregant dissenys:', error);
+        showMessage('Error al carregar els dissenys', 'error');
+      } finally {
+        loadingDissenys.value = false;
+      }
+    };
+
+    const vinculaDisseny = async (dissenyId, projecte) => {
+      if (!dissenyId) return;
+      try {
+        await api.patch(`/disenos/${dissenyId}`, { proyecto_id: projecte });
+        showMessage(projecte ? 'Disseny vinculat' : 'Disseny desvinculat', 'success');
+        await loadDissenys();
+      } catch (error) {
+        console.error('Error vinculant disseny:', error);
+        showMessage('Error: ' + error.message, 'error');
+      }
+    };
+
     // ---- Info ----
     const editingInfo = ref(false);
     const savingInfo = ref(false);
@@ -774,6 +851,7 @@ export default {
         loadHoras(),
         loadCatalogo(),
         loadProyectoMateriales(),
+        loadDissenys(),
         loadCoste()
       ]);
     });
@@ -787,6 +865,7 @@ export default {
       materialMode, materialSearch, materialForm, newMaterialForm, categoriasDisponibles,
       filteredCatalogo, nombreMaterial, categoriaMaterial, openMaterialModal,
       addExistingMaterial, createAndAddMaterial, deleteMaterial,
+      dissenys, dissenysLliures, loadingDissenys, vinculaDisseny,
       editingInfo, savingInfo, showDeleteModal, infoForm, carpetas, carpetaNombre,
       startEditInfo, saveInfo, confirmDelete, deleteProject,
       formatDate, formatEuros, logout, downloadingInforme, downloadInforme

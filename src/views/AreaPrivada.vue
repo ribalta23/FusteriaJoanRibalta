@@ -79,6 +79,21 @@
             </svg>
           </router-link>
 
+          <router-link to="/dissenys" class="flex items-center gap-3 px-4 py-3 active:bg-gray-50 transition">
+            <div class="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 20v-4L16 4l4 4L8 20H4zM13 7l4 4" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-semibold text-gray-900">Dissenys</div>
+              <div class="text-xs text-gray-400 truncate">Plànols 2D, armaris i llistes de tall</div>
+            </div>
+            <svg class="w-4 h-4 text-gray-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </router-link>
+
           <router-link to="/control-usuario" class="flex items-center gap-3 px-4 py-3 active:bg-gray-50 transition">
             <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center flex-shrink-0">
               <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
