@@ -1,0 +1,89 @@
+---
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+
+<!-- Workshop drawings. `.mv-*` parts move when the row is hovered -->
+<svg viewBox="0 0 360 240" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" class="drawing" aria-hidden="true">
+  {
+    name === 'moble' && (
+      <>
+        <path pathLength="1" d="M10 220H350" />
+        <path pathLength="1" d="M30 20H110V220H30zM30 90H110" />
+        <path pathLength="1" d="M110 130H330V138H110M120 138V212H330V138M120 212V220M330 212V220M190 138V212M260 138V212" />
+        <path pathLength="1" d="M150 20H330V74H150zM210 20V74M270 20V74" />
+        <path pathLength="1" d="M98 60V78M98 102V124M202 150V166M320 150V166" />
+        <g class="mv-drawer">
+          <rect class="fill" x="190" y="138" width="70" height="37" />
+          <path pathLength="1" d="M214 150H236" />
+        </g>
+        <path pathLength="1" d="M225 175V212M172 130V112H198V130M172 118H164M198 112L206 106" />
+      </>
+    )
+  }
+  {
+    name === 'porxo' && (
+      <>
+        <circle class="fill mv-sun" cx="282" cy="78" r="30" />
+        <path pathLength="1" d="M10 220H350" />
+        <path pathLength="1" d="M30 60V220M44 60V220M226 82V220M240 84V220" />
+        <path pathLength="1" d="M16 44L262 82V94L16 58z" />
+        <path pathLength="1" d="M44 96L78 63M226 116L200 86" />
+        <path pathLength="1" d="M92 220V176H180V220M84 176H188M100 176V150H172V176" />
+        <path pathLength="1" d="M300 220V178M300 194L286 180M300 186L316 170" />
+      </>
+    )
+  }
+  {
+    name === 'reforma' && (
+      <>
+        <path pathLength="1" d="M20 20H340V220H230M180 220H20V20M30 30H330V210H230V220M180 220V210H30V30" />
+        <path pathLength="1" d="M180 210V160A50 50 0 0 1 230 210" />
+        <g class="mv-wall">
+          <rect class="fill" x="196" y="30" width="12" height="92" />
+        </g>
+        <path pathLength="1" d="M48 30V62H148V30M66 40H92V52H66zM112 40H130V52H112z" />
+        <path pathLength="1" d="M66 120H128V172H66zM78 108H116V120M78 172H116V184" />
+        <path pathLength="1" d="M330 62H268V112H330M284 62V112" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .fill {
+    fill: var(--drawing-fill, var(--color-brand));
+    transition: fill 400ms;
+  }
+  g, .mv-sun {
+    transition: translate 700ms var(--ease-fluid), fill 400ms;
+  }
+  :global(.js) .drawing path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1800ms var(--ease-fluid);
+  }
+  :global(.js) .drawing .fill {
+    opacity: 0;
+    transition: opacity 800ms 900ms, translate 700ms var(--ease-fluid), fill 400ms;
+  }
+  :global(.js .is-in) .drawing path {
+    stroke-dashoffset: 0;
+  }
+  :global(.js .is-in) .drawing .fill {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    :global([data-service]:hover) .mv-drawer { translate: 0 9px; }
+    :global([data-service]:hover) .mv-sun { translate: 0 -26px; }
+    :global([data-service]:hover) .mv-wall { translate: 34px 0; }
+  }
+</style>

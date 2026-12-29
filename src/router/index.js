@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
 import AlbumView from '../views/AlbumView.vue'
 import AreaPrivada from '../views/AreaPrivada.vue'
 import ControlHorario from '../views/ControlHorario.vue'
@@ -12,8 +11,16 @@ import ProjectesDashboard from '../views/ProjectesDashboard.vue'
 import ProjecteFitxa from '../views/ProjecteFitxa.vue'
 import Dissenys from '../views/Dissenys.vue'
 import Login from '../views/Login.vue'
-import PrivacyPolicyView from '../views/PrivacyPolicyView.vue'
 import { isAuthenticated } from '@/api';
+
+// La pàgina principal i la de privacitat són de la landing (carpeta landing/), fora de Vue:
+// s'hi va amb una càrrega completa. En local la serveix `npm run dev:landing`.
+const LANDING = import.meta.env.DEV ? 'http://localhost:4321' : ''
+const goToLanding = (to) => {
+  window.location.assign(LANDING + to.fullPath)
+  return false
+}
+const Buit = { render: () => null }
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -21,7 +28,8 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomeView,
+      component: Buit,
+      beforeEnter: goToLanding,
     },
     {
       path: '/album',
@@ -92,7 +100,8 @@ const router = createRouter({
     {
       path: '/privacitat',
       name: 'privacy',
-      component: PrivacyPolicyView,
+      component: Buit,
+      beforeEnter: goToLanding,
     },
   ],
 })

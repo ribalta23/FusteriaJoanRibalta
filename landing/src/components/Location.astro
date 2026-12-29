@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.jpg';
+import mapa from '../assets/mapa-tarrega.svg?url';
+import labels from '../data/map-labels.json';
+import { site } from '../data/site';
+---
+
+<!--
+  Map drawn from OpenStreetMap data and served with the site: visible at once, no cookies.
+  The workshop (Sant Eloi, 21) is exactly at the centre of the drawing.
+-->
+<section id="on-som" class="border-t border-ink lg:relative">
+  <div data-map class="map">
+    <div data-map-zoom class="absolute inset-0">
+      <img src={mapa} alt="" class="size-full object-cover" />
+      <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 size-full" aria-hidden="true">
+        {
+          labels.map((l, i) => (
+            <>
+              <path id={`street-${i}`} d={l.d} fill="none" />
+              <text dy="4.5"><textPath href={`#street-${i}`} startOffset="50%">{l.name}</textPath></text>
+            </>
+          ))
+        }
+      </svg>
+    </div>
+    <a href={site.mapsLink} target="_blank" rel="noopener" class="pin" aria-label={`Com arribar al taller, ${site.street}, ${site.city}`}>
+      <Image src={logo} alt="" width={72} height={72} densities={[1, 2]} />
+    </a>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="credit">© OpenStreetMap</a>
+  </div>
+
+  <div class="gutter bg-paper py-10 lg:absolute lg:bottom-0 lg:left-0 lg:max-w-[30rem] lg:py-12">
+    <h2 class="display text-[clamp(2.5rem,4.6vw,4.5rem)]">On som</h2>
+    <p class="mt-5 text-xl font-semibold">{site.street}<br />{site.postalCode} {site.city}</p>
+    <p class="mt-2 text-muted">{site.hours}</p>
+    <a href={site.mapsLink} target="_blank" rel="noopener" class="btn mt-7">Com arribar</a>
+    <p class="mt-6 text-[0.95rem] text-muted">
+      <button type="button" data-map-load data-src={site.mapsEmbed} class="link font-semibold text-ink">Obre el mapa de Google</button>
+      <span class="mt-2 block">En obrir-lo, Google pot desar galetes al teu navegador.</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .map {
+    position: relative;
+    height: 26rem;
+    overflow: hidden;
+    background: #ebe8e1;
+  }
+  text {
+    font-size: 17px;
+    font-weight: 550;
+    text-anchor: middle;
+    fill: var(--color-ink);
+    stroke: #fff;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+  /* The tip of the pin touches the centre of the map */
+  .pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    padding: 4px;
+    background: var(--color-ink);
+    translate: -50% calc(-100% - 12px);
+    transition: translate 400ms var(--ease-fluid);
+  }
+  .pin::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    margin-left: -10px;
+    border: 10px solid transparent;
+    border-top: 12px solid var(--color-ink);
+    border-bottom: 0;
+  }
+  .pin:hover {
+    translate: -50% calc(-100% - 20px);
+  }
+  .credit {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8125rem;
+    background: var(--color-paper);
+  }
+  .map :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  @media (min-width: 1024px) {
+    text {
+      font-size: 14px;
+    }
+    .map {
+      height: min(88svh, 50rem);
+    }
+  }
+</style>

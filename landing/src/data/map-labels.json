@@ -1,0 +1,66 @@
+[
+ {
+  "name": "Avinguda de Catalunya",
+  "d": "M97 436l151 -5 117 -4 147 -5 36 -1 27 -1 23 -5 23 -5 114 -28 42 -12 33 -8 5 -2 27 -8 20 -5 42 -11 58 -17 19 -6 84 -29"
+ },
+ {
+  "name": "Carrer del Segle XX",
+  "d": "M529 181l131 -3 10 -2 88 -35 47 -18 120 -50 10 -4 21 -12 36 -21"
+ },
+ {
+  "name": "Avinguda de Balaguer",
+  "d": "M88 154l20 2 18 6 35 23 52 33 15 10 3 1 3 2 7 5 87 50 34 19 73 43 34 27 4 2"
+ },
+ {
+  "name": "Carrer del Canal d'Urgell",
+  "d": "M100 528l152 -6 117 -4 178 -4"
+ },
+ {
+  "name": "Carrer de la Figuerosa",
+  "d": "M269 77l36 23 60 26 37 8 102 7 13 1 6 -1 22 -1 9 0 14 -3 6 -1"
+ },
+ {
+  "name": "Carrer d'Anglesola",
+  "d": "M88 154l0 14 1 31 0 4 1 41 1 40 2 35 1 40 3 72 0 5"
+ },
+ {
+  "name": "Carrer d'Ardèvol",
+  "d": "M992 36l30 85 16 73 17 61 8 23 1 2"
+ },
+ {
+  "name": "Carrer de Lleida",
+  "d": "M94 359l11 -1 139 -45 84 -27"
+ },
+ {
+  "name": "Carrer de Betlem",
+  "d": "M357 609l15 -1 210 -4"
+ },
+ {
+  "name": "Carrer del Carme",
+  "d": "M984 531l3 -16 3 -12 14 -30 33 -50 47 -56 20 -20"
+ },
+ {
+  "name": "Carrer de Sant Roc",
+  "d": "M758 141l2 5 30 117 24 92 1 5"
+ },
+ {
+  "name": "Carrer d'Industria",
+  "d": "M473 377l6 -2 3 -3 6 -9 8 -23 28 -66 5 -28 0 -65"
+ },
+ {
+  "name": "Carrer de Sant Pelegrí",
+  "d": "M1029 43l16 45 21 56 4 11 21 58 11 31 8 21 2 5"
+ },
+ {
+  "name": "Carrer d'Agoders",
+  "d": "M1001 562l66 -27 22 -15 14 -8 65 -38"
+ },
+ {
+  "name": "Carrer del Mestre Amigó",
+  "d": "M574 136l9 0 9 -1 10 0 1 -1 17 -1 12 -2 12 -3 10 -3 11 -5 10 -7 57 -40 44 -41"
+ },
+ {
+  "name": "Carrer d'Alonso Martínez",
+  "d": "M935 69l1 6 0 3 11 80 6 42 5 22 20 80 1 5"
+ }
+]

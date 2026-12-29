@@ -1,0 +1,54 @@
+---
+import { services } from '../data/site';
+import ServiceDrawing from './ServiceDrawing.astro';
+---
+
+<section id="serveis" class="pt-28 lg:pt-44">
+  <h2 data-lines class="display text-section gutter">Tres especialitats,<br />un mateix taller</h2>
+
+  <div class="mt-14 border-b border-ink lg:mt-24">
+    {
+      services.map((s) => (
+        <article data-service data-draw class="service gutter grid gap-8 border-t border-ink py-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-14">
+          <div class="lg:col-span-5">
+            <h3 class="display text-[clamp(2rem,3.6vw,3.5rem)]">{s.title}</h3>
+            <p class="mt-4 text-lg font-medium lg:text-xl">{s.lead}</p>
+          </div>
+          <div class="max-w-80 lg:col-span-3">
+            <ServiceDrawing name={s.drawing} />
+          </div>
+          <div class="lg:col-span-4">
+            <p>{s.description}</p>
+            <p class="mt-4 font-semibold">{s.items.map((it, i) => (i ? it[0].toLowerCase() + it.slice(1) : it)).join(', ')}.</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  /* The orange enters from the edge the pointer comes in through (--from set in main.ts) */
+  .service {
+    position: relative;
+    isolation: isolate;
+  }
+  .service::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-brand);
+    transform: scaleY(0);
+    transform-origin: 50% var(--from, 100%);
+    transition: transform 550ms var(--ease-fluid);
+  }
+  @media (hover: hover) {
+    .service:hover::before {
+      transform: scaleY(1);
+    }
+    .service:hover {
+      --drawing-fill: var(--color-paper);
+    }
+  }
+</style>

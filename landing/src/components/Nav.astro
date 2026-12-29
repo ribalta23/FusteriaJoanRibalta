@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.jpg';
+import { nav, site } from '../data/site';
+
+const isHome = Astro.url.pathname === '/';
+const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+const links = nav.filter((n) => n.id !== 'contacte');
+---
+
+<header data-header class="site-header fixed inset-x-0 top-0 z-50">
+  <nav aria-label="Navegació principal" class="gutter flex h-18 items-center justify-between gap-6">
+    <a href={isHome ? '#inici' : '/'} class="flex items-center gap-3 text-lg leading-none font-bold tracking-tight" aria-label="Joan Ribalta, inici">
+      <Image src={logo} alt="" width={48} height={48} densities={[1, 2]} loading="eager" class="size-12" />
+      <span class="hidden sm:inline">Joan Ribalta</span>
+    </a>
+
+    <ul class="hidden items-center gap-8 text-[0.95rem] font-medium lg:flex">
+      {
+        links.map((item) => (
+          <li>
+            <a href={href(item.id)} data-nav-link={item.id} class="nav-link">{item.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-5">
+      <a href={href('contacte')} class="link text-[0.95rem] font-semibold">Demana pressupost</a>
+      <button
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="menu"
+        aria-label="Obre el menú"
+        class="menu-toggle relative -mr-2 size-11 lg:hidden"
+      >
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div id="menu" data-menu class="menu gutter fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-brand pt-28 pb-8 lg:hidden">
+  <ul class="flex flex-col gap-1">
+    {
+      nav.map((item) => (
+        <li>
+          <a href={href(item.id)} class="display block py-2 text-[clamp(2.25rem,11vw,4rem)]">{item.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-medium">
+    <a href={site.phoneHref} class="py-2">{site.phone}</a>
+    <a href={`mailto:${site.email}`} class="py-2">{site.email}</a>
+  </p>
+</div>
+
+<style>
+  /* Transparent over the hero; hides going down and comes back, solid, going up */
+  .site-header {
+    transition: translate 500ms var(--ease-fluid), background-color 300ms;
+  }
+  .site-header[data-state='hidden']:not(:focus-within) {
+    translate: 0 -100%;
+  }
+  .site-header[data-state='solid'] {
+    background: var(--color-paper);
+  }
+
+  .site-header:has([aria-expanded='true']) {
+    background: transparent;
+  }
+
+  .nav-link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    padding-bottom: 0.2em;
+    transition: background-size 450ms var(--ease-fluid);
+  }
+  .nav-link:hover,
+  .nav-link[aria-current='true'] {
+    background-size: 100% 1.5px;
+  }
+
+  .menu-toggle span {
+    position: absolute;
+    left: 0.6rem;
+    right: 0.6rem;
+    top: calc(50% - 1px);
+    height: 2px;
+    background: currentColor;
+    translate: 0 -4px;
+    transition: translate 400ms var(--ease-fluid), rotate 400ms var(--ease-fluid);
+  }
+  .menu-toggle span + span {
+    translate: 0 4px;
+  }
+  .menu-toggle[aria-expanded='true'] span {
+    translate: 0 0;
+    rotate: 45deg;
+  }
+  .menu-toggle[aria-expanded='true'] span + span {
+    rotate: -45deg;
+  }
+
+  .menu {
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 650ms var(--ease-fluid), visibility 0s 650ms;
+  }
+  .menu[data-open] {
+    visibility: visible;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+</style>

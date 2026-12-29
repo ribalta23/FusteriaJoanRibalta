@@ -1,0 +1,35 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="projectes" class="border-t border-ink">
+  <!-- Photos come from the backend. The gallery only appears once there are some -->
+  <div data-projects data-api={site.apiUrl} hidden class="gutter pt-24 lg:pt-40">
+    <h2 class="display text-section">Feina feta,<br />peça a peça</h2>
+    <ul data-projects-grid class="mt-14 columns-2 gap-4 md:columns-3 lg:mt-24 lg:gap-6"></ul>
+  </div>
+
+  <a href={site.instagram} target="_blank" rel="noopener" class="insta gutter block overflow-hidden py-20 lg:py-32">
+    <span class="block text-lg font-medium">Les últimes peces acabades, al nostre Instagram</span>
+    <span class="handle display mt-4 block">@fusteria<wbr />joanribalta</span>
+  </a>
+</section>
+
+<style>
+  .handle {
+    font-size: clamp(2.9rem, 8vw, 9rem);
+    font-stretch: 78%;
+    transition: font-stretch 700ms var(--ease-fluid);
+  }
+  .insta {
+    transition: background-color 400ms;
+  }
+  @media (hover: hover) {
+    .insta:hover {
+      background: var(--color-brand);
+    }
+    .insta:hover .handle {
+      font-stretch: 104%;
+    }
+  }
+</style>

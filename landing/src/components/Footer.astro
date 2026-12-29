@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.jpg';
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+const socials = [
+  { label: 'Instagram', href: site.instagram },
+  { label: 'Facebook', href: site.facebook },
+  { label: 'WhatsApp', href: site.whatsapp },
+];
+---
+
+<footer class="overflow-hidden bg-ink text-paper">
+  <div class="gutter flex flex-col gap-6 border-t border-paper/25 py-8 text-[0.95rem] lg:flex-row lg:items-center lg:justify-between">
+    <Image src={logo} alt="Logotip de Joan Ribalta Mobles, fusteria i ebenisteria" width={112} height={112} densities={[1, 2]} class="size-28" />
+    <p class="opacity-80">© {year} {site.legalName}</p>
+    <ul class="flex flex-wrap gap-x-8 gap-y-3">
+      {
+        socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener" class="link">{s.label}</a>
+          </li>
+        ))
+      }
+      <li><a href="/album" class="link">Galeria de treballs</a></li>
+      <li><a href="/privacitat" class="link">Política de privacitat</a></li>
+    </ul>
+  </div>
+  <p aria-hidden="true" data-wordmark class="wordmark">Joan Ribalta</p>
+</footer>
+
+<style>
+  .wordmark {
+    padding-inline: 2vw;
+    margin-bottom: -0.11em;
+    font-size: 17.6vw;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--color-brand);
+    user-select: none;
+  }
+</style>

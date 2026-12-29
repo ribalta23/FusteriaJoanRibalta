@@ -4,9 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "setup": "npm install && npm --prefix landing install",
     "dev": "vite",
     "dev:host": "vite --host",
-    "build": "vite build",
+    "dev:landing": "npm --prefix landing run dev",
+    "build": "vite build && npm --prefix landing run build && node scripts/unir-landing.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

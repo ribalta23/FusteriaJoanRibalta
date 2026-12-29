@@ -1,0 +1,128 @@
+---
+import { site } from '../data/site';
+
+const channels = [
+  { label: 'Telèfon', value: site.phone, href: site.phoneHref },
+  { label: 'WhatsApp', value: site.phone, href: site.whatsapp, external: true },
+  { label: 'Correu', value: site.email, href: `mailto:${site.email}` },
+];
+---
+
+<section id="contacte" class="contact bg-ink text-paper">
+  <div class="gutter grid gap-16 py-24 lg:grid-cols-12 lg:gap-16 lg:py-40">
+    <div class="lg:col-span-6">
+      <h2 data-lines class="display text-section">Parlem del teu projecte</h2>
+      <p data-reveal class="mt-8 max-w-md text-lg opacity-80">
+        Explica’ns què tens al cap. Et responem en menys de 24 hores i, si cal, venim a prendre mides sense compromís.
+      </p>
+
+      <dl class="mt-12 grid gap-6 lg:mt-20">
+        {
+          channels.map((c) => (
+            <div>
+              <dt class="text-[0.95rem] opacity-70">{c.label}</dt>
+              <dd class="mt-1 text-xl font-semibold lg:text-2xl">
+                <a href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined} class="link">
+                  {c.value}
+                </a>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <form data-contact-form action={site.formEndpoint} method="POST" novalidate class="grid content-start gap-8 sm:grid-cols-2 lg:col-span-6">
+      <div>
+        <label for="name">Nom</label>
+        <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+        <p id="name-error" class="error hidden">Escriu el teu nom.</p>
+      </div>
+      <div>
+        <label for="phone">Telèfon (opcional)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" />
+      </div>
+      <div class="sm:col-span-2">
+        <label for="email">Correu electrònic</label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+        <p id="email-error" class="error hidden">Escriu un correu vàlid, per exemple nom@domini.cat.</p>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="service">Què necessites?</label>
+        <select id="service" name="service">
+          <option>Mobiliari a mida</option>
+          <option>Fusteria exterior</option>
+          <option>Reforma integral</option>
+          <option>Restauració de mobles</option>
+          <option>Una altra cosa</option>
+        </select>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="message">Missatge</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          required
+          placeholder="Per exemple: vull renovar la cuina, fa uns 3,2 metres de llarg."
+          aria-describedby="message-error"></textarea>
+        <p id="message-error" class="error hidden">Explica’ns breument el teu projecte.</p>
+      </div>
+
+      <div class="sm:col-span-2">
+        <button type="submit" data-submit class="btn btn-brand w-full">
+          <span data-submit-label>Demana el teu pressupost</span>
+        </button>
+        <p class="mt-4 text-[0.95rem] opacity-80">
+          En enviar el formulari acceptes la nostra <a href="/privacitat" class="link">política de privacitat</a>.
+        </p>
+        <p data-form-status role="status" aria-live="polite" class="mt-4 font-semibold"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact {
+    color-scheme: dark;
+  }
+  label {
+    display: block;
+    font-size: 0.95rem;
+    opacity: 0.8;
+  }
+  input, select, textarea {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0;
+    font-size: 1.125rem;
+    color: inherit;
+    background: linear-gradient(var(--color-brand), var(--color-brand)) 0 100% / 0 2px no-repeat;
+    border: 0;
+    border-bottom: 1px solid rgb(244 243 240 / 0.45);
+    border-radius: 0;
+    transition: background-size 500ms var(--ease-fluid);
+  }
+  select option {
+    background: var(--color-ink);
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::placeholder {
+    color: rgb(244 243 240 / 0.6);
+  }
+  :is(input, select, textarea):focus {
+    outline: none;
+    background-size: 100% 2px;
+  }
+  [aria-invalid='true'] {
+    border-color: #ff9d8a;
+  }
+  .error {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    color: #ff9d8a;
+  }
+</style>

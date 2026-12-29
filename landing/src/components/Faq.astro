@@ -1,0 +1,58 @@
+---
+import { faqs } from '../data/site';
+---
+
+<section id="preguntes" class="gutter grid gap-12 border-t border-ink py-24 lg:grid-cols-12 lg:gap-16 lg:py-40">
+  <div class="lg:col-span-5">
+    <div class="lg:sticky lg:top-28">
+      <h2 data-lines class="display text-[clamp(2.5rem,4.6vw,4.5rem)]">El que ens pregunteu més</h2>
+      <p data-reveal class="mt-6 max-w-sm text-lg text-muted">
+        No hi trobes la teva? <a href="#contacte" class="link font-semibold text-ink">Envia’ns un missatge</a> i et
+        responem en menys de 24 hores.
+      </p>
+    </div>
+  </div>
+
+  <div class="border-b border-line lg:col-span-7">
+    {
+      faqs.map((f) => (
+        <details name="faq" class="faq border-t border-line">
+          <summary class="flex items-center justify-between gap-6 py-6 text-xl font-semibold tracking-tight lg:text-2xl">
+            {f.q}
+            <span class="plus" aria-hidden="true" />
+          </summary>
+          <p class="max-w-xl pb-8 text-lg text-muted">{f.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .plus {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+    transition: rotate 500ms var(--ease-fluid);
+  }
+  .faq[open] .plus {
+    rotate: 135deg;
+  }
+  .faq::details-content {
+    height: 0;
+    overflow: hidden;
+    transition: height 500ms var(--ease-fluid), content-visibility 500ms allow-discrete;
+  }
+  .faq[open]::details-content {
+    height: auto;
+  }
+</style>

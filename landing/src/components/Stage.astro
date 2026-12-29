@@ -1,0 +1,167 @@
+---
+import { piece, site, steps, yearsOfTrade } from '../data/site';
+
+const sliders = [
+  { id: 'width', label: 'Amplada', ...piece.width },
+  { id: 'height', label: 'Alçada', ...piece.height },
+];
+---
+
+<!--
+  One sticky 3D scene shared by the hero and the three process steps.
+  src/scripts/stage.ts reads the scroll position and turns the piece of furniture
+  into a drawing, takes it apart and puts it back together.
+-->
+<section id="inici" data-stage class="stage relative">
+  <div data-stage-view class="stage-view sticky top-0 h-svh overflow-hidden" aria-hidden="true">
+    <svg data-stage-fallback class="stage-region" viewBox="0 0 240 200" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M1 1h238v190H1zM1 191h6v8h226v-8M60.500 1v190M120 1v190M179.500 1v190M1 115h238M1 77h59.500M120 77h119M60.500 39H120M179.500 39H239" />
+    </svg>
+    <div data-stage-region class="stage-region"></div>
+    <canvas data-stage-canvas class="absolute inset-0 size-full"></canvas>
+    <span data-dim="width" class="dim"></span>
+    <span data-dim="height" class="dim"></span>
+  </div>
+
+  <div class="stage-content relative">
+    <div data-stage-panel class="h-[130svh]">
+      <div data-stage-text class="gutter sticky top-0 flex h-svh flex-col justify-between pt-24 pb-6 lg:pt-32 lg:pb-12">
+        <div>
+          <h1 class="display text-[clamp(2.9rem,7.2vw,7.5rem)]">
+            Fusta feta<br /><span class="stretch">a mida</span><br />per a tota<br />una vida
+          </h1>
+          <p class="mt-5 max-w-[25rem] text-base text-muted lg:mt-8 lg:text-lg">
+            Cuines, armaris i fusteria exterior, fets al nostre taller de {site.city} des de fa {yearsOfTrade} anys.
+          </p>
+        </div>
+
+        <div data-configurator class="configurator">
+          <p class="hidden font-semibold lg:block">Prova-ho: fes-te el moble a mida</p>
+          {
+            sliders.map((s) => (
+              <label class="block" for={`piece-${s.id}`}>
+                <span class="flex justify-between text-[0.95rem]">
+                  {s.label}
+                  <output data-output={s.id} for={`piece-${s.id}`} class="font-semibold tabular-nums">{s.value} cm</output>
+                </span>
+                <input id={`piece-${s.id}`} data-size={s.id} type="range" min={s.min} max={s.max} step={s.step} value={s.value} />
+              </label>
+            ))
+          }
+          <a href="#contacte" data-piece-cta class="btn">Demana’n pressupost</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="proces">
+      <h2 class="sr-only">Com treballem: de la idea a casa teva en tres passos</h2>
+      {
+        steps.map((step, i) => (
+          <div data-stage-panel class="h-[150svh]">
+            <div data-stage-text class="gutter sticky top-0 flex h-svh flex-col pt-24 lg:justify-center lg:pt-0">
+              <p class="font-semibold">Pas {i + 1} de {steps.length}</p>
+              <h3 class="display mt-3 max-w-[9em] text-[clamp(2.6rem,6vw,6rem)]">{step.title}</h3>
+              <p class="mt-5 max-w-[25rem] text-base lg:mt-8 lg:text-xl">{step.text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage-view {
+    background: var(--color-paper);
+  }
+  .stage-content {
+    margin-top: -100svh;
+    pointer-events: none;
+  }
+  .stage-content :is(a, input, label) {
+    pointer-events: auto;
+  }
+
+  /* The box where the furniture is fitted, at any screen size */
+  .stage-region {
+    position: absolute;
+    inset: 45% 4% 23% 9%;
+    width: 87%;
+    height: 32%;
+  }
+
+  .stretch {
+    display: inline-block;
+    font-stretch: var(--stretch, 104%);
+    white-space: nowrap;
+  }
+
+  .dim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0.1rem 0.45rem;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .configurator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.5rem;
+  }
+  .configurator .btn {
+    grid-column: 1 / -1;
+  }
+
+  input[type='range'] {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 2.5rem;
+    background: linear-gradient(var(--color-ink), var(--color-ink)) center / 100% 1.5px no-repeat;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    appearance: none;
+    width: 1rem;
+    height: 1.9rem;
+    background: var(--color-brand);
+    border: 1.5px solid var(--color-ink);
+    transition: scale 250ms var(--ease-fluid);
+  }
+  input[type='range']::-moz-range-thumb {
+    width: 0.9rem;
+    height: 1.75rem;
+    border-radius: 0;
+    background: var(--color-brand);
+    border: 1.5px solid var(--color-ink);
+  }
+  input[type='range']:active::-webkit-slider-thumb {
+    scale: 1.15;
+  }
+
+  @media (min-width: 1024px) {
+    .stage-region {
+      inset: 17% 5% 24% 49%;
+      width: 46%;
+      height: 59%;
+    }
+    .configurator {
+      grid-template-columns: auto 13rem 13rem auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+    .configurator .btn {
+      grid-column: auto;
+    }
+  }
+</style>

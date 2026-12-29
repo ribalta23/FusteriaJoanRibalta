@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Stage from '../components/Stage.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Location from '../components/Location.astro';
+import Projects from '../components/Projects.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import { faqs, site } from '../data/site';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HomeAndConstructionBusiness',
+    name: site.legalName,
+    url: Astro.site?.href,
+    telephone: '+34 666 59 08 33',
+    email: site.email,
+    foundingDate: String(site.founded),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.street,
+      postalCode: site.postalCode,
+      addressLocality: site.city,
+      addressRegion: site.region,
+      addressCountry: 'ES',
+    },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '07:00',
+      closes: '15:00',
+    },
+    sameAs: [site.instagram, site.facebook],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title="Fusteria Joan Ribalta · Mobles a mida a Tàrrega"
+  description="Fusteria artesanal a Tàrrega des de 1985. Cuines, armaris, fusteria exterior i reformes integrals fetes al nostre taller. Demana pressupost sense compromís."
+  schema={schema}
+>
+  <Stage />
+  <Services />
+  <About />
+  <Location />
+  <Projects />
+  <Faq />
+  <Contact />
+</Layout>

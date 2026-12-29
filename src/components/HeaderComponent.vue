@@ -45,9 +45,9 @@ const getSectionUrl = (section) => {
                    : 'text-gray-600 hover:text-orange-600']">
           Serveis
         </a>
-        <a :href="getSectionUrl('ubicacio')" 
+        <a :href="getSectionUrl('on-som')" 
            :class="['transition-colors duration-300', 
-                   route.path === '/' && activeSection === 'ubicacio' 
+                   route.path === '/' && activeSection === 'on-som' 
                    ? 'text-orange-600 font-medium border-b-2 border-orange-600' 
                    : 'text-gray-600 hover:text-orange-600']">
           Ubicació

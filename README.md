@@ -13,13 +13,19 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 ## Project Setup
 
 ```sh
-npm install
+npm run setup
 ```
+
+El repositori té dues parts:
+
+- `src/`: aplicació Vue (login, àrea privada, àlbum).
+- `landing/`: pàgina principal i privacitat, fetes amb Astro (cal Node 22.12 o superior).
 
 ### Compile and Hot-Reload for Development
 
 ```sh
-npm run dev
+npm run dev          # aplicació, http://localhost:5173
+npm run dev:landing  # pàgina principal, http://localhost:4321
 ```
 
 ### Compile and Minify for Production
@@ -27,3 +33,5 @@ npm run dev
 ```sh
 npm run build
 ```
+
+Uneix les dues parts a `dist/`, que és el que es puja al servidor (inclòs el `.htaccess`).

@@ -1,0 +1,136 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+
+const sections = [
+  {
+    title: 'Introducció',
+    body: [
+      `Aquesta política de privacitat descriu com ${site.legalName} recopila, utilitza i comparteix la vostra informació personal quan visiteu aquest lloc web o contacteu amb nosaltres per als nostres serveis.`,
+      'En utilitzar el nostre lloc web o proporcionar-nos informació personal, accepteu els termes i condicions d’aquesta política de privacitat.',
+    ],
+  },
+  {
+    title: 'Informació que recopilem',
+    body: ['Recopilem informació personal quan ens la proporcioneu voluntàriament:'],
+    list: [
+      'Informació de contacte: nom, adreça de correu electrònic, número de telèfon i adreça postal quan ompliu un formulari de contacte.',
+      'Contingut de les comunicacions: qualsevol informació que ens proporcioneu en els missatges que ens envieu.',
+      'Informació tècnica: dades com l’adreça IP, informació del navegador, pàgines visitades i temps de permanència al nostre lloc web.',
+    ],
+    after: 'No recopilem dades personals sensibles a través del nostre lloc web.',
+  },
+  {
+    title: 'Com utilitzem la vostra informació',
+    body: ['Utilitzem la informació personal recopilada per a:'],
+    list: [
+      'Respondre a les vostres consultes i sol·licituds d’informació',
+      'Proporcionar i millorar els nostres serveis',
+      'Enviar-vos els pressupostos sol·licitats i informació relacionada',
+      'Complir amb les nostres obligacions legals',
+      'Prevenir el frau i garantir la seguretat del nostre lloc web',
+    ],
+    after:
+      'La base legal per al tractament de les vostres dades personals és el compliment d’un contracte, el consentiment, el compliment d’obligacions legals i els interessos legítims de l’empresa.',
+  },
+  {
+    title: 'Cookies i serveis de tercers',
+    body: [
+      'Aquest lloc web no instal·la cookies pròpies de seguiment. El mapa de Google només es carrega si premeu “Obre el mapa de Google”, i en aquest moment Google pot desar galetes al vostre navegador d’acord amb la seva pròpia política.',
+      'Els missatges del formulari de contacte s’envien a través del servei Formspree, que els reenvia a la nostra adreça de correu.',
+    ],
+  },
+  {
+    title: 'Compartició d’informació personal',
+    body: ['No venem ni lloguem la vostra informació personal a tercers. Podem compartir la vostra informació en les circumstàncies següents:'],
+    list: [
+      'Amb proveïdors de serveis que treballen en nom nostre i sota confidencialitat',
+      'Quan sigui necessari per complir amb la llei, una ordre judicial o un procés legal',
+      'Per protegir els nostres drets i propietat',
+      'Amb el vostre consentiment explícit o a petició vostra',
+    ],
+  },
+  {
+    title: 'Els vostres drets',
+    body: ['D’acord amb la normativa de protecció de dades, teniu dret a:'],
+    list: [
+      'Accedir a les vostres dades personals',
+      'Rectificar dades inexactes o incompletes',
+      'Sol·licitar la supressió de les vostres dades personals',
+      'Oposar-vos al tractament de les vostres dades',
+      'Limitar el tractament en determinades circumstàncies',
+      'La portabilitat de les vostres dades',
+      'Retirar el consentiment en qualsevol moment',
+    ],
+    after: `Per exercir aquests drets, podeu contactar-nos a ${site.email}.`,
+  },
+  {
+    title: 'Període de conservació de les dades',
+    body: [
+      'Conservarem les vostres dades personals durant el temps necessari per complir amb les finalitats per a les quals es van recopilar, inclòs el compliment de requisits legals, comptables o de presentació d’informes, i mentre mantinguem una relació comercial.',
+    ],
+  },
+  {
+    title: 'Canvis a aquesta política',
+    body: [
+      'Podem actualitzar aquesta política de privacitat ocasionalment per reflectir canvis en les nostres pràctiques o per altres raons operatives, legals o regulatòries. La data de la darrera actualització es mostra al final d’aquesta pàgina.',
+    ],
+  },
+];
+---
+
+<Layout
+  title="Política de privacitat · Fusteria Joan Ribalta"
+  description="Com Fusteria i Mobles Joan Ribalta recopila, utilitza i protegeix les teves dades personals."
+>
+  <article class="mx-auto max-w-3xl px-4 pt-24 pb-24">
+    <a
+      href="/"
+      class="mt-16 inline-flex items-center gap-2 text-sm text-muted transition-colors duration-300 ease-fluid hover:text-ink"
+    >
+      ← Torna a l’inici
+    </a>
+    <h1 data-reveal class="display mt-8 text-5xl md:text-7xl">
+      Política de privacitat
+    </h1>
+    <p data-reveal style="--d: 100ms" class="mt-6 text-lg text-muted">
+      Informació sobre com gestionem les teves dades personals.
+    </p>
+
+    <div class="mt-16 flex flex-col gap-12">
+      {
+        sections.map((s) => (
+          <section data-reveal>
+            <h2 class="text-2xl font-bold tracking-tight">{s.title}</h2>
+            {s.body.map((p) => (
+              <p class="mt-4 text-muted">{p}</p>
+            ))}
+            {s.list && (
+              <ul class="mt-4 list-disc space-y-2 pl-6 text-muted marker:text-brand">
+                {s.list.map((li) => (
+                  <li>{li}</li>
+                ))}
+              </ul>
+            )}
+            {s.after && <p class="mt-4 text-muted">{s.after}</p>}
+          </section>
+        ))
+      }
+
+      <section data-reveal>
+        <h2 class="text-2xl font-bold tracking-tight">Contacte</h2>
+        <p class="mt-4 text-muted">
+          Si teniu preguntes sobre aquesta política, o voleu exercir els vostres drets de protecció de dades, podeu contactar-nos:
+        </p>
+        <div class="mt-4 border-t-2 border-ink pt-6">
+          <p class="font-semibold">{site.legalName}</p>
+          <p class="mt-2 text-muted">{site.street}, {site.postalCode} {site.city}, {site.region}</p>
+          <p class="text-muted">Telèfon: {site.phone}</p>
+          <p class="text-muted">Correu electrònic: {site.email}</p>
+        </div>
+      </section>
+
+      <p class="text-sm text-muted">Darrera actualització: 24 de març del 2025</p>
+    </div>
+  </article>
+</Layout>

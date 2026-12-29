@@ -9,6 +9,18 @@ export default defineConfig({
   plugins: [
     vue(),
     vueDevTools(),
+    {
+      // `npm run preview` fa el mateix que el .htaccess: les rutes de Vue van a app.html
+      name: 'preview-app-html',
+      configurePreviewServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          const path = req.url.split('?')[0]
+          if (path === '/privacitat') req.url = '/privacitat/index.html'
+          else if (path !== '/' && !path.includes('.') && !path.startsWith('/privacitat')) req.url = '/app.html'
+          next()
+        })
+      },
+    },
   ],
   resolve: {
     alias: {
