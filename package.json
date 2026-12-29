@@ -8,7 +8,8 @@
     "dev": "vite",
     "dev:host": "vite --host",
     "dev:landing": "npm --prefix landing run dev",
-    "build": "vite build && npm --prefix landing run build && node scripts/unir-landing.mjs",
+    "build": "vite build && npm run build:landing && node scripts/unir-landing.mjs",
+    "build:landing": "npm --prefix landing install --no-audit --no-fund && npm --prefix landing run build",
     "preview": "vite preview"
   },
   "dependencies": {
